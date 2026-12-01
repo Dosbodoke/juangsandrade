@@ -1,0 +1,27 @@
+---
+import Glyph from "./Glyph.astro";
+import type { GlyphName } from "../data/glyphs";
+
+interface Props {
+  glyph: GlyphName;
+  /** Fill color. Omit for a neutral tile. */
+  color?: string;
+  size?: number;
+  class?: string;
+}
+
+const { glyph, color, size = 32, class: className } = Astro.props;
+// Corner radius scales with the tile, 12px at the 64px hero size
+const radius = Math.round(size * 0.1875);
+---
+
+<span
+  class:list={[
+    "flex shrink-0 items-center justify-center",
+    color ? "text-white" : "bg-wash text-secondary",
+    className,
+  ]}
+  style={`width:${size}px;height:${size}px;border-radius:${radius}px;${color ? `background:${color}` : ""}`}
+>
+  <Glyph name={glyph} class="size-[62.6%]" />
+</span>

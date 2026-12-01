@@ -1,0 +1,104 @@
+---
+import Base from "../../layouts/Base.astro";
+import TileStrip from "../../components/TileStrip.astro";
+import IndexSection from "../../components/IndexSection.astro";
+import IndexRow from "../../components/IndexRow.astro";
+import Tile from "../../components/Tile.astro";
+import ExperienceRow from "../../components/ExperienceRow.astro";
+import { profile, experience } from "../../data/profile";
+import { getProjects, getPosts, slugOf } from "../../lib/content";
+import { formatDate, localeParams, localizePath, toLocale, useTranslations } from "../../i18n/ui";
+
+export function getStaticPaths() {
+  return localeParams();
+}
+
+const locale = toLocale(Astro.params.locale);
+const t = useTranslations(locale);
+const href = (path: string) => localizePath(path, locale);
+
+const projects = await getProjects(locale);
+const posts = await getPosts(locale);
+const groups = (["now", "earlier"] as const)
+  .map((group) => ({ group, items: projects.filter((project) => project.data.group === group) }))
+  .filter(({ items }) => items.length > 0);
+
+const tiles = [
+  ...projects.map((project) => ({
+    label: project.data.title,
+    href: href(`/projects/${slugOf(project)}`),
+    color: project.data.color,
+    glyph: project.data.glyph,
+  })),
+  { label: t("home.tile.writing"), href: href("/writing"), color: "#FF6467", glyph: "pencil" as const },
+  { label: t("home.tile.about"), href: href("/about"), color: "#00B8DB", glyph: "smile" as const },
+];
+
+// Each section rises in a beat after the one above it
+let delay = 1300;
+const nextDelay = () => (delay += 180);
+---
+
+<Base locale={locale}>
+  <article class="mx-auto flex w-full max-w-[623px] flex-col px-6 pt-[72px] sm:pt-[136px]">
+    <header class="flex w-full flex-col items-center gap-12 text-center">
+      <TileStrip items={tiles} caption={t("home.caption")} />
+      <div class="flex flex-col items-center gap-3">
+        <span class="bounce-in font-hand text-[24px] leading-none text-accent -rotate-3" style="--d:1100ms">
+          {t("home.hello")}
+        </span>
+        <div class="fade-in flex flex-col items-center gap-3" style="--d:1250ms">
+          <h1>{profile.name}</h1>
+          <p class="max-w-[460px] text-center">{profile.tagline[locale]}</p>
+        </div>
+      </div>
+    </header>
+  </article>
+
+  <article class="mx-auto flex w-full max-w-[623px] flex-col gap-12 px-6 pb-16 pt-20">
+    {
+      groups.map(({ group, items }) => (
+        <IndexSection title={t(`home.group.${group}`)} delay={nextDelay()}>
+          {items.map((project) => (
+            <IndexRow title={project.data.title} subtitle={project.data.summary} href={href(`/projects/${slugOf(project)}`)}>
+              <Tile slot="icon" glyph={project.data.glyph} color={project.data.color} />
+            </IndexRow>
+          ))}
+        </IndexSection>
+      ))
+    }
+
+    {
+      experience.length > 0 && (
+        <IndexSection title={t("home.experience")} delay={nextDelay()}>
+          {experience.map((job) => (
+            <ExperienceRow job={job} locale={locale} />
+          ))}
+        </IndexSection>
+      )
+    }
+
+    <IndexSection title={t("home.writing")} delay={nextDelay()}>
+      {
+        posts.length > 0 ? (
+          posts
+            .slice(0, 4)
+            .map((post) => (
+              <IndexRow
+                title={post.data.title}
+                subtitle={post.data.summary}
+                href={href(`/writing/${slugOf(post)}`)}
+                meta={formatDate(post.data.date, locale)}
+              >
+                <Tile slot="icon" glyph="pencil" />
+              </IndexRow>
+            ))
+        ) : (
+          <IndexRow title={t("home.empty.title")} subtitle={t("home.empty.subtitle")}>
+            <Tile slot="icon" glyph="pencil" />
+          </IndexRow>
+        )
+      }
+    </IndexSection>
+  </article>
+</Base>

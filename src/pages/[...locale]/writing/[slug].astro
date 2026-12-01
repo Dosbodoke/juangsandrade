@@ -1,0 +1,39 @@
+---
+import { render } from "astro:content";
+import Chapter from "../../../layouts/Chapter.astro";
+import Tile from "../../../components/Tile.astro";
+import { getPosts, slugOf } from "../../../lib/content";
+import { locales, defaultLocale, formatDate, localizePath, readingTime, useTranslations } from "../../../i18n/ui";
+
+export async function getStaticPaths() {
+  const paths = await Promise.all(
+    locales.map(async (locale) => {
+      const posts = await getPosts(locale);
+      return posts.map((post, index) => ({
+        params: { locale: locale === defaultLocale ? undefined : locale, slug: slugOf(post) },
+        props: { locale, post, next: posts[index + 1] },
+      }));
+    }),
+  );
+  return paths.flat();
+}
+
+const { locale, post, next } = Astro.props;
+const t = useTranslations(locale);
+const { Content } = await render(post);
+---
+
+<Chapter
+  locale={locale}
+  title={post.data.title}
+  description={post.data.summary}
+  meta={[
+    formatDate(post.data.date, locale),
+    readingTime(post.body, locale),
+    ...(post.data.draft ? [t("writing.draft")] : []),
+  ]}
+  next={next && { label: t("writing.older"), title: next.data.title, href: localizePath(`/writing/${slugOf(next)}`, locale) }}
+>
+  <Tile slot="icon" glyph="pencil" color="#FF6467" size={48} />
+  <Content />
+</Chapter>

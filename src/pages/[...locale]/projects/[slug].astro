@@ -1,0 +1,62 @@
+---
+import { render } from "astro:content";
+import Chapter from "../../../layouts/Chapter.astro";
+import Tile from "../../../components/Tile.astro";
+import { getProjects, slugOf } from "../../../lib/content";
+import { locales, defaultLocale, localizePath, readingTime, useTranslations } from "../../../i18n/ui";
+
+export async function getStaticPaths() {
+  const paths = await Promise.all(
+    locales.map(async (locale) => {
+      const projects = await getProjects(locale);
+      return projects.map((project, index) => ({
+        params: { locale: locale === defaultLocale ? undefined : locale, slug: slugOf(project) },
+        props: { locale, project, next: projects[(index + 1) % projects.length] },
+      }));
+    }),
+  );
+  return paths.flat();
+}
+
+const { locale, project, next } = Astro.props;
+const t = useTranslations(locale);
+const { Content } = await render(project);
+const { data } = project;
+---
+
+<Chapter
+  locale={locale}
+  title={data.title}
+  description={data.summary}
+  meta={[data.year, readingTime(project.body, locale)]}
+  next={{ label: t("project.next"), title: next.data.title, href: localizePath(`/projects/${slugOf(next)}`, locale) }}
+>
+  <Tile slot="icon" glyph={data.glyph} color={data.color} size={48} />
+
+  <Content />
+
+  <section slot="after" class="rise-in flex flex-col gap-6" style="--d:380ms">
+    <div class="flex flex-col gap-3">
+      <h3 class="text-secondary">{t("project.builtWith")}</h3>
+      <ul class="flex flex-wrap gap-2">
+        {data.stack.map((tool) => <li class="rounded-[8px] bg-wash px-2.5 py-1 font-mono text-[13px] text-primary">{tool}</li>)}
+      </ul>
+    </div>
+    {
+      data.links.length > 0 && (
+        <div class="flex flex-col gap-3">
+          <h3 class="text-secondary">{t("project.links")}</h3>
+          <ul class="flex flex-wrap gap-x-5 gap-y-2">
+            {data.links.map((link) => (
+              <li>
+                <a href={link.href} target="_blank" rel="noopener" class="text-[16px] text-accent underline-offset-4 hover:underline">
+                  {link.label} ↗
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </section>
+</Chapter>

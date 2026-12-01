@@ -1,0 +1,86 @@
+---
+import Base from "../../layouts/Base.astro";
+import Tile from "../../components/Tile.astro";
+import { profile } from "../../data/profile";
+import { localeParams, localizePath, toLocale, useTranslations } from "../../i18n/ui";
+
+export function getStaticPaths() {
+  return localeParams();
+}
+
+const locale = toLocale(Astro.params.locale);
+const t = useTranslations(locale);
+const href = (path: string) => localizePath(path, locale);
+---
+
+<Base locale={locale} title={t("about.title")}>
+  <article class="mx-auto flex w-full max-w-[623px] flex-col gap-12 px-6 pb-16 pt-16 sm:pt-[104px]">
+    <header class="flex flex-col items-center gap-8 text-center">
+      <div class="relative">
+        <img
+          src="https://github.com/Dosbodoke.png?size=192"
+          alt={profile.name}
+          width="96"
+          height="96"
+          class="bounce-in size-24 rounded-[24px] bg-surface object-cover"
+          style="--d:60ms"
+        />
+        <span class="bounce-in absolute -right-4 -top-3 rotate-12" style="--d:420ms">
+          <Tile glyph="smile" color="#00B8DB" size={32} />
+        </span>
+        <span class="bounce-in absolute bottom-0 right-full mr-2 whitespace-nowrap font-hand text-[22px] text-accent -rotate-6" style="--d:560ms">
+          {t("about.thatsMe")}
+        </span>
+      </div>
+      <h1 class="rise-in max-w-[440px]" style="--d:200ms">
+        {
+          locale === "pt"
+            ? "Gosto de software que é bom de usar, e ainda estou aprendendo a fazer isso."
+            : "I like software that feels good to use, and I'm still learning how to make it."
+        }
+      </h1>
+    </header>
+
+    <div class="rise-in prose-column" style="--d:320ms">
+      {
+        locale === "pt" ? (
+          <>
+            <p>
+              Oi, eu sou o Juan, engenheiro de software autodidata de {profile.location.pt}. Sou fascinado por construir
+              software de qualidade, daquele em que dá pra perceber que alguém se importou.
+            </p>
+            <p>
+              Hoje a maior parte do meu tempo vai para o <a href={href("/projects/chooselife")}>Chooselife</a>, um app
+              open source para a comunidade do highline, e para o <a href={href("/projects/better-zap")}>Better Zap</a>,
+              um kit em TypeScript para WhatsApp. Também estou me aprofundando em animação, os pequenos detalhes que fazem
+              uma interface parecer viva.
+            </p>
+            <p>Longe do teclado eu pratico esportes, principalmente pra não enlouquecer.</p>
+          </>
+        ) : (
+          <>
+            <p>
+              Hey, I'm Juan, a self-taught software engineer from {profile.location.en}. I'm fascinated by building
+              high-quality software, the kind where you can tell someone cared.
+            </p>
+            <p>
+              These days most of my time goes to <a href={href("/projects/chooselife")}>Chooselife</a>, an open source app
+              for the highline community, and to <a href={href("/projects/better-zap")}>Better Zap</a>, a TypeScript
+              toolkit for WhatsApp. I'm also going deep on animation, the small details that make an interface feel alive.
+            </p>
+            <p>Away from the keyboard I do sports, mostly so I don't go crazy.</p>
+          </>
+        )
+      }
+      <!-- TODO: make this yours: what you're looking for, what you care about, a fun fact. -->
+      <span class="font-hand text-[26px] leading-none text-primary">— Juan</span>
+    </div>
+
+    <section class="rise-in flex flex-col gap-3" style="--d:420ms">
+      <h3 class="text-secondary">{t("about.toolbox")}</h3>
+      <ul class="flex flex-wrap gap-2">
+        {profile.toolbox.map((tool) => <li class="rounded-[8px] bg-wash px-2.5 py-1 font-mono text-[13px] text-primary">{tool}</li>)}
+      </ul>
+    </section>
+  </article>
+</Base>

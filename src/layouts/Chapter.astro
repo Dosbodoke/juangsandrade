@@ -1,0 +1,58 @@
+---
+import Base from "./Base.astro";
+import type { Locale } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Mono metadata shown as pills under the intro */
+  meta: string[];
+  next?: { label: string; title: string; href: string };
+}
+
+const { locale, title, description, meta, next } = Astro.props;
+---
+
+<Base locale={locale} title={title} description={description}>
+  <article class="mx-auto flex w-full max-w-[623px] flex-col gap-12 px-6 pb-16 pt-16 sm:pt-[104px]">
+    <header class="flex flex-col items-start gap-6">
+      <div class="bounce-in" style="--d:60ms">
+        <slot name="icon" />
+      </div>
+      <div class="rise-in flex flex-col gap-3" style="--d:160ms">
+        <h1>{title}</h1>
+        <p>{description}</p>
+      </div>
+      <div class="rise-in flex flex-wrap items-center gap-2" style="--d:240ms">
+        {
+          meta.map((item) => (
+            <span class="rounded-full bg-wash px-2.5 py-0.5 font-mono text-[12px] leading-[20px] text-secondary">{item}</span>
+          ))
+        }
+      </div>
+    </header>
+
+    <div class="rise-in prose-column" style="--d:340ms">
+      <slot />
+    </div>
+
+    <slot name="after" />
+
+    {
+      next && (
+        <a
+          href={next.href}
+          class="rise-in group -mx-3 flex items-center justify-between gap-6 rounded-[12px] border-[0.5px] border-hairline px-4 py-4 outline-none transition-colors duration-150 hover:bg-hover focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          style="--d:420ms"
+        >
+          <span class="flex flex-col">
+            <span class="font-mono text-[12px] text-tertiary">{next.label}</span>
+            <span class="text-[16px] font-medium tracking-[-0.01em] text-primary">{next.title}</span>
+          </span>
+          <span class="text-tertiary transition-transform duration-150 ease-out group-hover:translate-x-0.5" aria-hidden="true">→</span>
+        </a>
+      )
+    }
+  </article>
+</Base>

@@ -1,0 +1,48 @@
+---
+import Base from "../../../layouts/Base.astro";
+import IndexSection from "../../../components/IndexSection.astro";
+import IndexRow from "../../../components/IndexRow.astro";
+import Tile from "../../../components/Tile.astro";
+import { getPosts, slugOf } from "../../../lib/content";
+import { formatDate, localeParams, localizePath, toLocale, useTranslations } from "../../../i18n/ui";
+
+export function getStaticPaths() {
+  return localeParams();
+}
+
+const locale = toLocale(Astro.params.locale);
+const t = useTranslations(locale);
+const posts = await getPosts(locale);
+---
+
+<Base locale={locale} title={t("nav.writing")} description={t("writing.description")}>
+  <article class="mx-auto flex w-full max-w-[623px] flex-col gap-12 px-6 pb-16 pt-16 sm:pt-[104px]">
+    <header class="flex flex-col items-start gap-6">
+      <div class="bounce-in" style="--d:60ms"><Tile glyph="pencil" color="#FF6467" size={48} /></div>
+      <div class="rise-in flex flex-col gap-3" style="--d:160ms">
+        <h1>{t("nav.writing")}</h1>
+        <p>{t("writing.description")}</p>
+      </div>
+    </header>
+
+    <IndexSection title={t("writing.all")} delay={260}>
+      {
+        posts.length > 0 ? (
+          posts.map((post) => (
+            <IndexRow
+              title={post.data.title}
+              subtitle={post.data.summary}
+              href={localizePath(`/writing/${slugOf(post)}`, locale)}
+              meta={formatDate(post.data.date, locale)}
+            />
+          ))
+        ) : (
+          <div class="flex flex-col items-center gap-2 px-3 py-14 text-center">
+            <span class="font-hand text-[26px] leading-none text-tertiary -rotate-2">{t("writing.soon")}</span>
+            <h6>{t("home.empty.subtitle")}</h6>
+          </div>
+        )
+      }
+    </IndexSection>
+  </article>
+</Base>

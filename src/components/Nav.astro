@@ -1,0 +1,86 @@
+---
+import { locales, localizePath, stripLocale, useTranslations, type Locale } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const pages = [
+  { label: t("nav.work"), href: "/" },
+  { label: t("nav.writing"), href: "/writing" },
+  { label: t("nav.about"), href: "/about" },
+];
+
+const path = stripLocale(Astro.url.pathname).replace(/(.)\/$/, "$1");
+const isCurrent = (href: string) =>
+  href === "/" ? path === "/" || path.startsWith("/projects") : path.startsWith(href);
+---
+
+<div class="sticky top-0 z-20 w-full bg-bg">
+  <div
+    data-nav-bar
+    class="flex w-full items-center justify-center gap-3 border-b border-transparent px-6 py-6 transition-[border-color] duration-300 ease-out"
+  >
+    <nav aria-label="Pages" class="flex items-center gap-1">
+      {
+        pages.map((page) => (
+          <a
+            href={localizePath(page.href, locale)}
+            aria-current={isCurrent(page.href) ? "page" : undefined}
+            class:list={[
+              "whitespace-nowrap rounded-[8px] px-[10px] text-[16px] leading-[180%] tracking-[-0.02em] transition-colors outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-accent",
+              isCurrent(page.href)
+                ? "bg-wash font-medium text-primary"
+                : "text-secondary hover:text-primary",
+            ]}
+          >
+            {page.label}
+          </a>
+        ))
+      }
+    </nav>
+    <span class="h-4 w-px bg-hairline" aria-hidden="true"></span>
+    <nav aria-label={t("nav.language")} class="flex items-center font-mono text-[12px] uppercase">
+      {
+        locales.map((other, index) => (
+          <>
+            {index > 0 && <span class="px-0.5 text-quaternary" aria-hidden="true">/</span>}
+            <a
+              href={localizePath(path, other)}
+              hreflang={other}
+              lang={other}
+              data-lang={other}
+              aria-current={other === locale ? "true" : undefined}
+              class:list={[
+                "rounded-[6px] px-1 py-0.5 transition-colors outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-accent",
+                other === locale ? "text-primary" : "text-tertiary hover:text-primary",
+              ]}
+            >
+              {other}
+            </a>
+          </>
+        ))
+      }
+    </nav>
+  </div>
+</div>
+
+<script>
+  const bar = document.querySelector<HTMLElement>("[data-nav-bar]");
+  if (bar) {
+    const update = () => bar.classList.toggle("border-hairline!", window.scrollY > 8);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+  }
+
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-lang]")) {
+    link.addEventListener("click", () => {
+      try {
+        localStorage.setItem("lang", link.dataset.lang ?? "en");
+      } catch {}
+    });
+  }
+</script>

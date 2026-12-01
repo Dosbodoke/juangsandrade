@@ -1,0 +1,45 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  href?: string;
+  /** Short mono label on the right, e.g. a year */
+  meta?: string;
+}
+
+const { title, subtitle, href, meta } = Astro.props;
+const Tag = href ? "a" : "div";
+const external = href?.startsWith("http");
+---
+
+<Tag
+  href={href}
+  target={external ? "_blank" : undefined}
+  rel={external ? "noopener" : undefined}
+  class:list={[
+    "group relative isolate flex w-full items-center gap-6 px-3 py-[18px]",
+    href &&
+      "outline-none before:absolute before:inset-0 before:-z-10 before:transition-colors before:duration-150 before:ease-out hover:before:bg-hover focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-accent",
+  ]}
+>
+  <slot name="icon" />
+  <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+    <span class="text-[16px] font-medium leading-[28.8px] tracking-[-0.01em] text-primary">{title}</span>
+    {subtitle && <span class="text-[16px] leading-[20px] tracking-[-0.04em] text-secondary">{subtitle}</span>}
+    {meta && <span class="mt-1 font-mono text-[12px] text-tertiary sm:hidden">{meta}</span>}
+  </span>
+  {meta && <span class="shrink-0 font-mono text-[12px] text-tertiary max-sm:hidden">{meta}</span>}
+  {
+    href && (
+      <span class="shrink-0 text-tertiary transition-transform duration-150 ease-out group-hover:translate-x-0.5">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          {external ? (
+            <path d="M5.5 10.5 10.5 5.5M6 5.5h4.5V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          ) : (
+            <path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          )}
+        </svg>
+      </span>
+    )
+  }
+</Tag>

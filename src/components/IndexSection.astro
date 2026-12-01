@@ -1,0 +1,22 @@
+---
+interface Props {
+  title: string;
+  /** Stagger delay for the entrance, in ms */
+  delay?: number;
+}
+
+const { title, delay = 0 } = Astro.props;
+---
+
+<section class="flex w-full flex-col gap-3">
+  <div class="rise-in flex items-baseline justify-between" style={`--d:${delay}ms`}>
+    <h3 class="text-secondary">{title}</h3>
+    <slot name="aside" />
+  </div>
+  <div
+    class="rise-in -mx-3 flex flex-col divide-y-[0.5px] divide-hairline border-t-[0.5px] border-hairline"
+    style={`--d:${delay + 90}ms`}
+  >
+    <slot />
+  </div>
+</section>

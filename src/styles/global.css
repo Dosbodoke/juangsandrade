@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/*
+ * Tokens adapted from agentiquette.dev: stone neutrals, one blue accent,
+ * system display face for text, Geist Mono for metadata, Caveat for doodles.
+ */
+:root {
+  --bg: #ffffff;
+  --ink: #1a1817;
+  --fg-2: #635d58;
+  --fg-3: #928c88;
+  --fg-4: #c3bdbb;
+  --hairline: #e7e5e4;
+  --hover: #fafaf9;
+  --wash: #1a18170f;
+  --surface: #f5f5f4;
+  --accent: #1a6ae0;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #100e0d;
+    --ink: #f5f5f4;
+    --fg-2: #a6a09b;
+    --fg-3: #79716b;
+    --fg-4: #44403b;
+    --hairline: #292524;
+    --hover: #1a1817;
+    --wash: #ffffff12;
+    --surface: #1c1917;
+    --accent: #5b9bf5;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-primary: var(--ink);
+  --color-secondary: var(--fg-2);
+  --color-tertiary: var(--fg-3);
+  --color-quaternary: var(--fg-4);
+  --color-hairline: var(--hairline);
+  --color-hover: var(--hover);
+  --color-wash: var(--wash);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", system-ui, sans-serif;
+  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --font-caption: "Inconsolata Variable", ui-monospace, monospace;
+  --font-hand: "Caveat", "Comic Sans MS", cursive;
+
+  --container-column: 575px;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    scrollbar-gutter: stable;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 28.8px;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  h3 {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.02em;
+  }
+  h6 {
+    font-family: var(--font-caption);
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--fg-3);
+  }
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+    color: var(--fg-2);
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+}
+
+/* Entrance motion, same curves as the reference */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes bounce-in {
+  0% { opacity: 0; transform: scale(0.6); }
+  55% { opacity: 1; transform: scale(1.08); }
+  80% { transform: scale(0.97); }
+  100% { opacity: 1; transform: scale(1); }
+}
+/* Tiles start stacked in the middle and fan out to their own transform */
+@keyframes fan-out {
+  from {
+    opacity: 0;
+    transform: translate(0, 12px) rotate(0) scale(0.7);
+  }
+  30% { opacity: 1; }
+}
+
+.rise-in { animation: rise-in 0.55s var(--ease-out-soft) var(--d, 0s) both; }
+.fade-in { animation: fade-in 0.3s ease-out var(--d, 0s) both; }
+.bounce-in {
+  transform-origin: 50% 100%;
+  animation: bounce-in 0.6s cubic-bezier(0.2, 0, 0, 1) var(--d, 0s) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in, .fade-in, .bounce-in, .tile-slot { animation: none !important; }
+}
+
+/* Long-form text on project and writing pages */
+.prose-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.prose-column h2 {
+  margin-top: 24px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.prose-column a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--fg-4);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms ease-out;
+}
+.prose-column a:hover { text-decoration-color: var(--ink); }
+.prose-column ul { display: flex; flex-direction: column; gap: 8px; padding-left: 20px; list-style: disc; color: var(--fg-2); }
+.prose-column li::marker { color: var(--fg-4); }
+.prose-column code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--wash);
+  color: var(--ink);
+}
+.prose-column pre {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 16px;
+  border-radius: 12px;
+  overflow-x: auto;
+  background: var(--surface) !important;
+}
+.prose-column pre code { padding: 0; background: none; }

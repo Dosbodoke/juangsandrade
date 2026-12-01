@@ -1,0 +1,28 @@
+---
+import { profile } from "../data/profile";
+import type { Locale } from "../i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<footer class="mx-auto flex w-full max-w-[623px] flex-col items-center gap-4 px-6 pb-16 pt-8">
+  <nav aria-label="Elsewhere" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+    {
+      profile.links.map((link) => (
+        <a
+          href={link.href}
+          rel="me noopener"
+          target="_blank"
+          class="font-mono text-[13px] text-tertiary transition-colors hover:text-primary"
+        >
+          {link.label}
+        </a>
+      ))
+    }
+  </nav>
+  <h6>© {new Date().getFullYear()} {profile.name} · {profile.location[locale]}</h6>
+</footer>
