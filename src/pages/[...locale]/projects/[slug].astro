@@ -31,7 +31,7 @@ const { data } = project;
   meta={[data.year, readingTime(project.body, locale)]}
   next={{ label: t("project.next"), title: next.data.title, href: localizePath(`/projects/${slugOf(next)}`, locale) }}
 >
-  <Tile slot="icon" glyph={data.glyph} color={data.color} size={48} />
+  <Tile slot="icon" glyph={data.glyph} color={data.color} image={data.logo} size={48} />
 
   <Content />
 

@@ -41,6 +41,13 @@ const alternates = locales.map((other) => ({
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={htmlLang[locale].replace("-", "_")} />
     <meta name="twitter:card" content="summary" />
+    <script is:inline>
+      // Apply a saved theme before first paint so there's no flash
+      try {
+        const theme = localStorage.getItem("theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
     {
       locale === defaultLocale && (
         <script is:inline>

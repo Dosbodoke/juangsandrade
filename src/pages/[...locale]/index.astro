@@ -1,11 +1,11 @@
 ---
 import Base from "../../layouts/Base.astro";
-import TileStrip from "../../components/TileStrip.astro";
 import IndexSection from "../../components/IndexSection.astro";
 import IndexRow from "../../components/IndexRow.astro";
 import Tile from "../../components/Tile.astro";
 import ExperienceRow from "../../components/ExperienceRow.astro";
-import { profile, experience } from "../../data/profile";
+import Credentials from "../../components/Credentials.astro";
+import { profile, experience, yearsOfExperience } from "../../data/profile";
 import { getProjects, getPosts, slugOf } from "../../lib/content";
 import { formatDate, localeParams, localizePath, toLocale, useTranslations } from "../../i18n/ui";
 
@@ -23,35 +23,21 @@ const groups = (["now", "earlier"] as const)
   .map((group) => ({ group, items: projects.filter((project) => project.data.group === group) }))
   .filter(({ items }) => items.length > 0);
 
-const tiles = [
-  ...projects.map((project) => ({
-    label: project.data.title,
-    href: href(`/projects/${slugOf(project)}`),
-    color: project.data.color,
-    glyph: project.data.glyph,
-  })),
-  { label: t("home.tile.writing"), href: href("/writing"), color: "#FF6467", glyph: "pencil" as const },
-  { label: t("home.tile.about"), href: href("/about"), color: "#00B8DB", glyph: "smile" as const },
-];
-
 // Each section rises in a beat after the one above it
-let delay = 1300;
+let delay = 300;
 const nextDelay = () => (delay += 180);
 ---
 
 <Base locale={locale}>
-  <article class="mx-auto flex w-full max-w-[623px] flex-col px-6 pt-[72px] sm:pt-[136px]">
-    <header class="flex w-full flex-col items-center gap-12 text-center">
-      <TileStrip items={tiles} caption={t("home.caption")} />
-      <div class="flex flex-col items-center gap-3">
-        <span class="bounce-in font-hand text-[24px] leading-none text-accent -rotate-3" style="--d:1100ms">
-          {t("home.hello")}
-        </span>
-        <div class="fade-in flex flex-col items-center gap-3" style="--d:1250ms">
-          <h1>{profile.name}</h1>
-          <p class="max-w-[460px] text-center">{profile.tagline[locale]}</p>
-        </div>
+  <article class="mx-auto flex w-full max-w-[623px] flex-col px-6 pt-16 sm:pt-[104px]">
+    <header class="flex w-full flex-col items-center gap-3 text-center">
+      <div class="rise-in flex flex-col items-center gap-3" style="--d:60ms">
+        <h1>{profile.name}</h1>
+        <p class="max-w-[460px] text-center">{profile.tagline[locale]}</p>
       </div>
+      <span class="bounce-in mt-1 font-hand text-[22px] leading-none text-accent rotate-2" style="--d:320ms">
+        {yearsOfExperience} {t("home.years")}
+      </span>
     </header>
   </article>
 
@@ -61,7 +47,7 @@ const nextDelay = () => (delay += 180);
         <IndexSection title={t(`home.group.${group}`)} delay={nextDelay()}>
           {items.map((project) => (
             <IndexRow title={project.data.title} subtitle={project.data.summary} href={href(`/projects/${slugOf(project)}`)}>
-              <Tile slot="icon" glyph={project.data.glyph} color={project.data.color} />
+              <Tile slot="icon" glyph={project.data.glyph} color={project.data.color} image={project.data.logo} />
             </IndexRow>
           ))}
         </IndexSection>
@@ -77,6 +63,8 @@ const nextDelay = () => (delay += 180);
         </IndexSection>
       )
     }
+
+    <Credentials locale={locale} delay={nextDelay()} />
 
     <IndexSection title={t("home.writing")} delay={nextDelay()}>
       {

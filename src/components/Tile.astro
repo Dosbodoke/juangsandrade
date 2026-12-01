@@ -1,4 +1,6 @@
 ---
+import type { ImageMetadata } from "astro";
+import { Image } from "astro:assets";
 import Glyph from "./Glyph.astro";
 import type { GlyphName } from "../data/glyphs";
 
@@ -6,22 +8,32 @@ interface Props {
   glyph: GlyphName;
   /** Fill color. Omit for a neutral tile. */
   color?: string;
+  /** Logo that fills the tile instead of the glyph */
+  image?: ImageMetadata;
   size?: number;
   class?: string;
 }
 
-const { glyph, color, size = 32, class: className } = Astro.props;
+const { glyph, color, image, size = 32, class: className } = Astro.props;
 // Corner radius scales with the tile, 12px at the 64px hero size
 const radius = Math.round(size * 0.1875);
 ---
 
 <span
   class:list={[
-    "flex shrink-0 items-center justify-center",
+    "relative flex shrink-0 items-center justify-center overflow-hidden",
     color ? "text-white" : "bg-wash text-secondary",
+    // Hairline inside image tiles so light logos keep an edge on a light page
+    image && "after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:ring-1 after:ring-inset after:ring-wash",
     className,
   ]}
   style={`width:${size}px;height:${size}px;border-radius:${radius}px;${color ? `background:${color}` : ""}`}
 >
-  <Glyph name={glyph} class="size-[62.6%]" />
+  {
+    image ? (
+      <Image src={image} alt="" width={size} height={size} densities={[1, 2]} class="size-full object-cover" />
+    ) : (
+      <Glyph name={glyph} class="size-[62.6%]" />
+    )
+  }
 </span>

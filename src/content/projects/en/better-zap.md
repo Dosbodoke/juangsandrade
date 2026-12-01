@@ -4,7 +4,8 @@ summary: Plug WhatsApp into your TypeScript app
 year: "2026"
 group: now
 order: 2
-color: "#05DF72"
+color: "#DCFCE7"
+logo: ../../../assets/logos/better-zap.png
 glyph: chat
 stack: [TypeScript, Hono, React, Changesets, pnpm]
 links:
@@ -28,3 +29,7 @@ Better Zap is a TypeScript monorepo that publishes a WhatsApp integration suite 
 ## Versioning that follows Meta
 
 Package versions track the Meta Graph API line: Graph API `v25.0` maps to `25.0.x`, and the last number is the package patch. Every merge to `main` with a pending changeset publishes a preview under npm's `next` tag.
+
+## In production
+
+Better Zap powers the WhatsApp confirmations and reminders in [Cuide-se Mais](/projects/cuide-se), the software that runs attendance at free health events in the Federal District.

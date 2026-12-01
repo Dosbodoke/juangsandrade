@@ -4,7 +4,8 @@ summary: Apps web e mobile para a comunidade do highline
 year: "2022 – hoje"
 group: now
 order: 1
-color: "#155DFC"
+color: "#ffffff"
+logo: ../../../assets/logos/chooselife.png
 glyph: highline
 stack: [Expo, React Native, Next.js, Supabase, Postgres, TypeScript]
 links:

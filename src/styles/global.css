@@ -4,35 +4,25 @@
  * Tokens adapted from agentiquette.dev: stone neutrals, one blue accent,
  * system display face for text, Geist Mono for metadata, Caveat for doodles.
  */
+/*
+ * Each token is light-dark(light, dark). The theme follows the system
+ * until the nav toggle sets data-theme on <html>, which pins color-scheme.
+ */
 :root {
-  --bg: #ffffff;
-  --ink: #1a1817;
-  --fg-2: #635d58;
-  --fg-3: #928c88;
-  --fg-4: #c3bdbb;
-  --hairline: #e7e5e4;
-  --hover: #fafaf9;
-  --wash: #1a18170f;
-  --surface: #f5f5f4;
-  --accent: #1a6ae0;
-  color-scheme: light;
+  --bg: light-dark(#ffffff, #100e0d);
+  --ink: light-dark(#1a1817, #f5f5f4);
+  --fg-2: light-dark(#635d58, #a6a09b);
+  --fg-3: light-dark(#928c88, #79716b);
+  --fg-4: light-dark(#c3bdbb, #44403b);
+  --hairline: light-dark(#e7e5e4, #292524);
+  --hover: light-dark(#fafaf9, #1a1817);
+  --wash: light-dark(#1a18170f, #ffffff12);
+  --surface: light-dark(#f5f5f4, #1c1917);
+  --accent: light-dark(#1a6ae0, #5b9bf5);
+  color-scheme: light dark;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #100e0d;
-    --ink: #f5f5f4;
-    --fg-2: #a6a09b;
-    --fg-3: #79716b;
-    --fg-4: #44403b;
-    --hairline: #292524;
-    --hover: #1a1817;
-    --wash: #ffffff12;
-    --surface: #1c1917;
-    --accent: #5b9bf5;
-    color-scheme: dark;
-  }
-}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 
 @theme inline {
   --color-bg: var(--bg);
@@ -114,15 +104,6 @@
   80% { transform: scale(0.97); }
   100% { opacity: 1; transform: scale(1); }
 }
-/* Tiles start stacked in the middle and fan out to their own transform */
-@keyframes fan-out {
-  from {
-    opacity: 0;
-    transform: translate(0, 12px) rotate(0) scale(0.7);
-  }
-  30% { opacity: 1; }
-}
-
 .rise-in { animation: rise-in 0.55s var(--ease-out-soft) var(--d, 0s) both; }
 .fade-in { animation: fade-in 0.3s ease-out var(--d, 0s) both; }
 .bounce-in {
@@ -131,7 +112,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise-in, .fade-in, .bounce-in, .tile-slot { animation: none !important; }
+  .rise-in, .fade-in, .bounce-in { animation: none !important; }
 }
 
 /* Long-form text on project and writing pages */

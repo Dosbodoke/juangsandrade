@@ -1,4 +1,10 @@
+import type { ImageMetadata } from "astro";
 import type { Localized } from "../i18n/ui";
+import ecotrakLogo from "../assets/logos/ecotrak.png";
+import totvsLogo from "../assets/logos/totvs.png";
+import certiLogo from "../assets/logos/certi.png";
+import santuuLogo from "../assets/logos/santuu.png";
+import iesbLogo from "../assets/logos/iesb.png";
 
 export const profile = {
   name: "Juan Andrade",
@@ -36,6 +42,7 @@ export const profile = {
 
 export type Job = {
   company: string;
+  logo?: ImageMetadata;
   role: Localized;
   /** "YYYY-MM" */
   start: string;
@@ -50,6 +57,7 @@ export type Job = {
 export const experience: Job[] = [
   {
     company: "Ecotrak",
+    logo: ecotrakLogo,
     role: { en: "Full Stack Engineer", pt: "Engenheiro Full Stack" },
     start: "2026-04",
     summary: {
@@ -86,6 +94,7 @@ export const experience: Job[] = [
   },
   {
     company: "TOTVS",
+    logo: totvsLogo,
     role: { en: "Software Engineer, Growth", pt: "Engenheiro de Software, Growth" },
     start: "2025-11",
     end: "2026-02",
@@ -107,6 +116,7 @@ export const experience: Job[] = [
   },
   {
     company: "Instituto CERTI",
+    logo: certiLogo,
     role: { en: "Software Engineer", pt: "Engenheiro de Software" },
     start: "2021-12",
     end: "2025-10",
@@ -132,6 +142,7 @@ export const experience: Job[] = [
   },
   {
     company: "Santuu",
+    logo: santuuLogo,
     role: { en: "Full-stack Developer", pt: "Desenvolvedor Full-stack" },
     start: "2021-06",
     end: "2021-10",
@@ -147,4 +158,42 @@ export const experience: Job[] = [
     ],
     stack: ["Python", "Django", "REST", "CSS"],
   },
+];
+
+export const yearsOfExperience = "5+";
+
+export type Education = {
+  school: string;
+  logo?: ImageMetadata;
+  degree: Localized;
+  /** "YYYY-MM" */
+  start: string;
+  /** "YYYY-MM", expected graduation */
+  end: string;
+};
+
+export const education: Education[] = [
+  {
+    school: "IESB",
+    logo: iesbLogo,
+    degree: {
+      en: "Bachelor of Engineering, Computer Software Engineering",
+      pt: "Bacharelado em Engenharia de Software",
+    },
+    start: "2024-09",
+    end: "2028-11",
+  },
+];
+
+export type Certification = {
+  name: string;
+  detail?: string;
+};
+
+export const certifications: Certification[] = [
+  { name: "EF SET English Certificate", detail: "C1 Proficient · 70/100" },
+  { name: "Build an Apache Kafka® Event Streaming Pipeline" },
+  { name: "Apache Kafka Fundamentals" },
+  { name: "AlgoExpert" },
+  { name: "Python (Basic)" },
 ];
