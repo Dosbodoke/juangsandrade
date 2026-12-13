@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base locale="en" title="Page not found">
+  <article class="mx-auto flex w-full max-w-[623px] flex-col items-center gap-6 px-6 pb-16 pt-24 text-center sm:pt-[136px]">
+    <span class="bounce-in font-hand text-[40px] leading-none text-accent -rotate-3" style="--d:60ms">404</span>
+    <div class="rise-in flex flex-col items-center gap-3" style="--d:160ms">
+      <h1>This page doesn't exist</h1>
+      <p lang="pt-BR">Essa página não existe.</p>
+    </div>
+    <div class="rise-in flex items-center gap-5" style="--d:260ms">
+      <a href="/" class="text-[16px] text-accent underline-offset-4 hover:underline">Go home</a>
+      <a href="/pt" lang="pt-BR" class="text-[16px] text-accent underline-offset-4 hover:underline">Voltar ao início</a>
+    </div>
+  </article>
+</Base>

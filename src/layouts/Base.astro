@@ -4,6 +4,7 @@ import "@fontsource-variable/geist-mono";
 import "@fontsource-variable/inconsolata";
 import "@fontsource/caveat/500.css";
 import "../styles/global.css";
+import PortfolioCard from "../components/PortfolioCard.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import { profile } from "../data/profile";
@@ -17,10 +18,12 @@ interface Props {
 
 const { locale, title, description = profile.tagline[locale] } = Astro.props;
 const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.role[locale]}`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// Pages are served without a trailing slash, so canonical URLs drop it too
+const path = Astro.url.pathname.replace(/(.)\/$/, "$1");
+const canonical = new URL(path, Astro.site);
 const alternates = locales.map((other) => ({
   lang: htmlLang[other],
-  href: new URL(localizePath(Astro.url.pathname, other), Astro.site),
+  href: new URL(localizePath(path, other), Astro.site),
 }));
 ---
 
@@ -33,14 +36,14 @@ const alternates = locales.map((other) => ({
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.lang} href={alt.href} />)}
-    <link rel="alternate" hreflang="x-default" href={new URL(localizePath(Astro.url.pathname, defaultLocale), Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(localizePath(path, defaultLocale), Astro.site)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={htmlLang[locale].replace("-", "_")} />
-    <meta name="twitter:card" content="summary" />
+    {path === "/" || path === "/pt" ? <PortfolioCard /> : <meta name="twitter:card" content="summary" />}
     <script is:inline>
       // Apply a saved theme before first paint so there's no flash
       try {

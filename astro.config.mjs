@@ -5,8 +5,8 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  // TODO: set to your production domain once deployed
-  site: "https://juangsandrade.dev",
+  site: "https://juangsandrade.com",
+  trailingSlash: "never",
   integrations: [mdx(), sitemap()],
   vite: { plugins: [tailwindcss()] },
 });
