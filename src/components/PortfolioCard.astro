@@ -1,0 +1,26 @@
+---
+const image = new URL("/og/portfolio.jpg", Astro.site);
+const video = new URL("/og/portfolio.mp4", Astro.site);
+const alt = "Juan Andrade · Software engineer";
+---
+
+<meta property="og:type" content="website" />
+<meta property="og:image" content={image} />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={alt} />
+<meta property="og:video" content={video} />
+<meta property="og:video:secure_url" content={video} />
+<meta property="og:video:type" content="video/mp4" />
+<meta property="og:video:width" content="1200" />
+<meta property="og:video:height" content="630" />
+<meta name="twitter:card" content="player" />
+<meta name="twitter:site" content="@bodok0" />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={alt} />
+<meta name="twitter:player" content={new URL("/og/player", Astro.site)} />
+<meta name="twitter:player:width" content="1200" />
+<meta name="twitter:player:height" content="630" />
+<meta name="twitter:player:stream" content={video} />
+<meta name="twitter:player:stream:content_type" content="video/mp4" />

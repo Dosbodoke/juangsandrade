@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "juangsandrade",
+  "compatibility_date": "2026-11-01",
+  "main": "video-worker.js",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/og/portfolio.mp4"],
+    // Serve /about/index.html at /about, matching the site's links
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "juangsandrade.com", "custom_domain": true },
+    { "pattern": "www.juangsandrade.com", "custom_domain": true }
+  ]
+}
